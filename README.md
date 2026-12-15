@@ -22,3 +22,13 @@ Relative position starts at zero and accumulates the shortest signed change modu
 ## M3508 telemetry workflow
 
 For a recorded session, isolate a single motor and keep samples in acquisition order. Compare the unwrapped encoder trace with the sign of the recorded RPM. A discontinuity at the encoder boundary is a useful check before plotting telemetry in VOFA+. The example exercises the boundary case with synthetic data. Live control, board firmware and VOFA+ transport are outside this decoder.
+
+## Check the sample output
+
+The second row crosses zero in the forward direction. The last column tracks displacement from the first sample, in encoder ticks.
+
+~~~csv
+ticks,rpm,current_raw,temp_c,relative_ticks
+8190,12,-16,33,0
+2,11,-14,33,4
+~~~
